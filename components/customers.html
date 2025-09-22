@@ -1,0 +1,46 @@
+<div class="content-section" id="customers">
+    <h2 class="section-title">Gestión de Clientes</h2>
+    
+    <button class="btn-add" id="openCustomerModal">
+        <i class="fas fa-plus"></i>
+        Añadir Nuevo Cliente
+    </button>
+    <button id="toggleInactive" class="chip-toggle" type="button" aria-pressed="false" title="Mostrar inactivos">Mostrar inactivos</button>
+
+    <div class="card" style="margin-top: 10px;">
+        <div style="display:flex; gap: 10px; align-items:center; padding: 0.5rem 1rem; flex-wrap: wrap;">
+            <div style="flex:1; min-width: 220px;">
+                <input id="customerSearch" class="form-input" type="text" placeholder="Buscar por nombre o teléfono..." />
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Lista de Clientes</h2>
+            <select id="customerPageSize" class="form-input" style="width:auto;">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+        <table class="customer-table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Contacto</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="customersTableBody">
+                <!-- Los clientes se renderizarán dinámicamente con JavaScript -->
+            </tbody>
+        </table>
+        <div class="table-pagination" id="customerPagination" style="display:flex; justify-content:space-between; align-items:center; padding: 0.75rem 1rem;">
+            <button class="btn" id="customerPrevPage" type="button">Anterior</button>
+            <div id="customerPageInfo" style="color: var(--text-secondary)">Pág.1 de 1</div>
+            <button class="btn" id="customerNextPage" type="button">Siguiente</button>
+        </div>
+    </div>
+</div>

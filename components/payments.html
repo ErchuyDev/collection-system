@@ -1,0 +1,47 @@
+<div class="content-section" id="payments">
+    <h2 class="section-title">Gestión de Pagos</h2>
+    
+    <button class="btn-add" id="openPaymentModal">
+        <i class="fas fa-plus"></i>
+        Registrar Nuevo Pago
+    </button>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Clientes con Pagos Pendientes</h2>
+            <select id="pendingPageSize" class="form-input" style="width:auto;">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+        <table class="customer-table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Monto</th>
+                    <th>Días</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="pendingPaymentsTableBody">
+                <!-- Se renderiza dinámicamente con JavaScript -->
+            </tbody>
+        </table>
+        <div class="table-pagination" id="pendingPagination" style="display:flex; justify-content:space-between; align-items:center; padding: 0.75rem 0;">
+            <button class="btn" id="pendingPrevPage" type="button">Anterior</button>
+            <div id="pendingPageInfo" style="color: var(--text-secondary)">Página 1 de 1</div>
+            <button class="btn" id="pendingNextPage" type="button">Siguiente</button>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Historial de Pagos</h2>
+        </div>
+        <div class="payment-history">
+            <!-- Los pagos se renderizarán dinámicamente con JavaScript -->
+        </div>
+    </div>
+</div>

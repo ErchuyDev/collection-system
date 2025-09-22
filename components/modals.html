@@ -1,0 +1,147 @@
+<!-- Modal para registrar cliente -->
+<div class="modal" id="customerModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Añadir Nuevo Cliente</h2>
+            <button class="close-modal" data-modal="customerModal">&times;</button>
+        </div>
+        <form id="customerForm">
+            <div class="form-group">
+                <label class="form-label">Nombre del Cliente</label>
+                <input type="text" class="form-input" id="customerName" placeholder="Ej: Pedro PicaPiedra" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-input" id="customerPhone" placeholder="Ej: +1234567890" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email (Opcional)</label>
+                <input type="email" class="form-input" id="customerEmail" placeholder="Ej: cliente@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Dirección (Opcional)</label>
+                <textarea class="form-input" id="customerAddress" placeholder="Dirección del cliente"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Guardar Cliente</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal para editar pago -->
+<div class="modal" id="editPaymentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Editar Pago</h2>
+            <button class="close-modal" data-modal="editPaymentModal">&times;</button>
+        </div>
+        <form id="editPaymentForm">
+            <input type="hidden" id="editPaymentId">
+            <div class="form-group">
+                <label class="form-label" for="editPaymentAmount">Monto ($)</label>
+                <input type="number" class="form-input" id="editPaymentAmount" required min="0" step="0.01" placeholder="Ej: 350">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editPaymentDate">Fecha</label>
+                <input type="date" class="form-input" id="editPaymentDate" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editPaymentQuantity">Cantidad</label>
+                <input type="number" class="form-input" id="editPaymentQuantity" required min="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="editPaymentDescription">Descripción (Opcional)</label>
+                <textarea class="form-input" id="editPaymentDescription" placeholder="Detalles del pago"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Guardar Cambios</button>
+        </form>
+    </div>
+ </div>
+
+<!-- Modal para editar cliente -->
+<div class="modal" id="editCustomerModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Editar Cliente</h2>
+            <button class="close-modal" data-modal="editCustomerModal">&times;</button>
+        </div>
+        <form id="editCustomerForm">
+            <input type="hidden" id="editCustomerId">
+            <div class="form-group">
+                <label class="form-label">Nombre del Cliente</label>
+                <input type="text" class="form-input" id="editCustomerName" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-input" id="editCustomerPhone" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email (Opcional)</label>
+                <input type="email" class="form-input" id="editCustomerEmail">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Dirección (Opcional)</label>
+                <textarea class="form-input" id="editCustomerAddress"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Estado</label>
+                <select class="form-input" id="editCustomerStatus">
+                    <option value="active">Activo</option>
+                    <option value="inactive">Inactivo</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">Guardar Cambios</button>
+        </form>
+    </div>
+    </div>
+
+<!-- Modal de Confirmación Reutilizable -->
+<div class="modal" id="confirmModal">
+    <div class="modal-content confirm-modal">
+        <button class="close-modal" data-modal="confirmModal" style="position:absolute; right:12px; top:12px;">&times;</button>
+        <div class="confirm-icon" id="confirmIconWrap">
+            <i id="confirmIcon" class="fas fa-exclamation-circle"></i>
+        </div>
+        <h2 id="confirmTitle" class="confirm-title">¿Confirmar acción?</h2>
+        <div id="confirmMessage" class="confirm-message">
+            ¿Estás seguro de que deseas continuar?
+        </div>
+        <div class="confirm-actions">
+            <button class="btn" id="confirmCancelBtn" type="button">Cancelar</button>
+            <button class="btn-primary" id="confirmOkBtn" type="button" style="width:auto">Confirmar</button>
+        </div>
+    </div>
+</div>
+<!-- Modal para registrar pago -->
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Registrar Nuevo Pago</h2>
+            <button class="close-modal" data-modal="paymentModal">&times;</button>
+        </div>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label class="form-label">Cliente</label>
+                <select class="form-input" id="paymentClient" required>
+                    <option value="">Seleccionar cliente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Monto ($)</label>
+                <input type="number" class="form-input" id="paymentAmount" placeholder="Ej: 350" required min="0" step="0.01">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Fecha de Pago</label>
+                <input type="date" class="form-input" id="paymentDate" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cantidad</label>
+                <input type="number" class="form-input" id="paymentQuantity" placeholder="Ej: 2" required min="1">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Descripción (Opcional)</label>
+                <textarea class="form-input" id="paymentDescription" placeholder="Detalles del pago"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Registrar Pago</button>
+        </form>
+    </div>
+</div>
